@@ -1,9 +1,7 @@
 package br.edu.tp3.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity(name = "Product")
 @Table(name = "products")
@@ -13,10 +11,21 @@ import lombok.NoArgsConstructor;
 public class ProductEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
     private Long id;
+    @Getter
+    @Setter
     private String name;
+    @Getter
+    @Setter
     private Double price;
     @ManyToOne
     @JoinColumn(name = "enterprise_id")
     private EnterpriseEntity enterprise;
+
+    public ProductEntity(String name, double price, EnterpriseEntity enterprise) {
+        this.name = name;
+        this.price = price;
+        this.enterprise = enterprise;
+    }
 }
