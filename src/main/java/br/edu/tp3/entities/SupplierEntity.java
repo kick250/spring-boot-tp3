@@ -1,9 +1,7 @@
 package br.edu.tp3.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity(name = "Supplier")
 @Table(name = "suppliers")
@@ -13,11 +11,25 @@ import lombok.NoArgsConstructor;
 public class SupplierEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
     private Long id;
+    @Getter
+    @Setter
     private String name;
+    @Getter
+    @Setter
     private String email;
+    @Getter
+    @Setter
     private String address;
     @ManyToOne
     @JoinColumn(name = "enterprise_id")
     private EnterpriseEntity enterprise;
+
+    public SupplierEntity(String name, String email, String address, EnterpriseEntity enterprise) {
+        this.name = name;
+        this.email = email;
+        this.address = address;
+        this.enterprise = enterprise;
+    }
 }
