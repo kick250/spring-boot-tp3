@@ -32,4 +32,12 @@ public class SupplierEntity {
         this.address = address;
         this.enterprise = enterprise;
     }
+
+    public Long getEnterpriseId() {
+        return enterprise.getId();
+    }
+
+    public String getEnterpriseName() {
+        return enterprise.getName();
+    }
 }

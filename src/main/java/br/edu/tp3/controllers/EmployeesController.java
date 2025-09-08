@@ -27,7 +27,7 @@ public class EmployeesController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getById(Long id) {
+    public ResponseEntity<EmployeeResponse> getById(@PathVariable("id") Long id) {
         try {
             var employee = employeesService.getById(id);
             var responseBody = new EmployeeResponse(employee);
@@ -41,14 +41,14 @@ public class EmployeesController {
     public ResponseEntity<String> create(@Valid @RequestBody EmployeeCreateRequest request) {
         try {
             employeesService.create(request.fullName(), request.email(), request.enterpriseId());
-            return ResponseEntity.ok("Funcionário criado com sucesso.");
+            return ResponseEntity.status(201).body("Funcionário criado com sucesso.");
         } catch (EnterpriseNotFoundException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> update(@PathVariable Long id, @Valid @RequestBody EmployeeUpdateRequest request) {
+    public ResponseEntity<String> update(@PathVariable("id") Long id, @Valid @RequestBody EmployeeUpdateRequest request) {
         try {
             employeesService.update(id, request.fullName(), request.email());
             return ResponseEntity.ok("Funcionário atualizado com sucesso.");
@@ -58,7 +58,7 @@ public class EmployeesController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
+    public ResponseEntity<String> delete(@PathVariable("id") Long id) {
         try {
             employeesService.delete(id);
             return ResponseEntity.ok("Funcionário deletado com sucesso.");

@@ -4,7 +4,7 @@ CREATE TABLE suppliers (
     email VARCHAR(255) UNIQUE NOT NULL,
     address TEXT,
     enterprise_id BIGINT NOT NULL,
-    CONSTRAINT fk_product_enterprise
+    CONSTRAINT fk_supplier_enterprise
         FOREIGN KEY (enterprise_id)
             REFERENCES enterprises (id)
 );

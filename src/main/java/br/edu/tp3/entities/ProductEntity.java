@@ -28,4 +28,12 @@ public class ProductEntity {
         this.price = price;
         this.enterprise = enterprise;
     }
+
+    public Long getEnterpriseId() {
+        return enterprise.getId();
+    }
+
+    public String getEnterpriseName() {
+        return enterprise.getName();
+    }
 }

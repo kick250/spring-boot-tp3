@@ -3,7 +3,7 @@ CREATE TABLE employees (
    full_name VARCHAR(255) NOT NULL,
    email VARCHAR(255) NOT NULL,
    enterprise_id BIGINT NOT NULL,
-   CONSTRAINT fk_customer_enterprise
+   CONSTRAINT fk_employee_enterprise
        FOREIGN KEY (enterprise_id)
            REFERENCES enterprises (id)
 );

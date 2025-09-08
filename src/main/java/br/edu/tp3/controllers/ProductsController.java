@@ -42,7 +42,7 @@ public class ProductsController {
     public ResponseEntity<String> create(@Valid @RequestBody ProductCreateRequest request) {
         try {
             productsService.create(request.name(), request.price(), request.enterpriseId());
-            return ResponseEntity.ok("Produto criado com sucesso.");
+            return ResponseEntity.status(201).body("Produto criado com sucesso.");
         } catch (EnterpriseNotFoundException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }

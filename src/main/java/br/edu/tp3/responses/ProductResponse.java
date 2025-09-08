@@ -5,9 +5,11 @@ import br.edu.tp3.entities.ProductEntity;
 public record ProductResponse(
         Long id,
         String name,
-        double price
+        double price,
+        Long enterpriseId,
+        String enterpriseName
 ) {
     public ProductResponse(ProductEntity product) {
-        this(product.getId(), product.getName(), product.getPrice());
+        this(product.getId(), product.getName(), product.getPrice(), product.getEnterpriseId(), product.getEnterpriseName());
     }
 }

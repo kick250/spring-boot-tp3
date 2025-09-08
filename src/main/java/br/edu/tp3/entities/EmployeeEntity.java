@@ -28,4 +28,12 @@ public class EmployeeEntity {
         this.email = email;
         this.enterprise = enterprise;
     }
+
+    public Long getEnterpriseId() {
+        return enterprise.getId();
+    }
+
+    public String getEnterpriseName() {
+        return enterprise.getName();
+    }
 }

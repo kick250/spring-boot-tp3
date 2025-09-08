@@ -6,9 +6,11 @@ public record SupplierResponse(
         Long id,
         String name,
         String email,
-        String address
+        String address,
+        Long enterpriseId,
+        String enterpriseName
 ) {
     public SupplierResponse(SupplierEntity supplier) {
-        this(supplier.getId(), supplier.getName(), supplier.getEmail(), supplier.getAddress());
+        this(supplier.getId(), supplier.getName(), supplier.getEmail(), supplier.getAddress(), supplier.getEnterpriseId(), supplier.getEnterpriseName());
     }
 }

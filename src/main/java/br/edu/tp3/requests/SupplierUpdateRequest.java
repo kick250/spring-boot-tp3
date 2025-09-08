@@ -1,8 +1,15 @@
 package br.edu.tp3.requests;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+
 public record SupplierUpdateRequest(
-    String name,
-    String email,
-    String address
+        @NotEmpty
+        String name,
+        @NotEmpty
+        @Email
+        String email,
+        @NotEmpty
+        String address
 ) {
 }
